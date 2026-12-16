@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Calendar with Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .modal-overlay { background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); }
+        .calendar-day-cell { transition: background-color 0.3s; }
+    </style>
+</head>
+<body class="calendar-bg bg-cover bg-fixed">
+    <div id="color-palette-menu" class="fixed top-4 left-4 p-4 rounded-xl shadow-lg bg-gray-800 bg-opacity-80 backdrop-blur-sm z-40">
+        <h3 class="text-white text-lg font-bold mb-2">Emotion Palette</h3>
+        <div id="emotion-color-list" class="flex flex-col gap-2 text-white text-sm">
+            </div>
+    </div>
+
+    <div class="fixed top-4 right-4 z-50">
+        <button id="settings-menu-btn" class="p-2 bg-gray-800 rounded-full shadow-lg hover:bg-gray-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+        <div id="settings-menu" class="absolute hidden right-0 mt-2 w-56 p-4 rounded-xl shadow-xl bg-gray-800 bg-opacity-90 backdrop-blur-sm transition-transform transform scale-95 opacity-0 origin-top-right">
+            <h3 class="text-white text-lg font-bold mb-2">Settings</h3>
+            <ul class="text-white text-base space-y-3">
+                <li><button id="change-password-btn" class="hover:text-purple-400 transition-colors">Change Password</button></li>
+                <li><button id="change-colors-btn" class="hover:text-purple-400 transition-colors">Change Emotion Colors</button></li>
+                <li><button id="change-background-btn" class="hover:text-purple-400 transition-colors">Change Background</button></li>
+                <li><button id="manual-btn" class="hover:text-purple-400 transition-colors">Website Manual</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-center p-4 min-h-screen">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-xl w-full sm:w-96 bg-opacity-90 backdrop-blur-sm">
+            <div class="flex justify-between items-center mb-6">
+                <button id="prevBtn" class="p-2 rounded-full hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /> </svg>
+                </button>
+                <div id="monthYear" class="text-xl font-bold tracking-wide text-white"></div>
+                <button id="nextBtn" class="p-2 rounded-full hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /> </svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-sm font-semibold text-gray-400 mb-4">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="calendar-days" class="grid grid-cols-7 gap-2 text-center text-white"></div>
+        </div>
+    </div>
+
+    <div id="noteModal" class="modal-overlay fixed inset-0 flex items-center justify-center hidden z-50">
+        <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl w-11/12 sm:w-1/2 lg:w-1/3 relative text-white">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /> </svg>
+            </button>
+            <h3 id="modalDate" class="text-2xl font-bold mb-4 text-center"></h3>
+            <textarea id="noteText" class="w-full h-40 p-3 rounded-lg bg-gray-700 text-white resize-none focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Write your notes here..."></textarea>
+            <div class="flex justify-between mt-4">
+                <button id="deleteNoteBtn" class="bg-red-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-600 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500">Delete Note</button>
+                <button id="saveNoteBtn" class="bg-purple-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-600 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="background-modal" class="modal-overlay fixed inset-0 flex items-center justify-center hidden z-50">
+        <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl w-11/12 sm:w-1/2 lg:w-1/3 relative text-white">
+            <button id="close-bg-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /> </svg>
+            </button>
+            <h3 class="text-2xl font-bold mb-4 text-center">Change Background</h3>
+            <div class="flex flex-col gap-4">
+                <p>Choose a theme or upload your own image.</p>
+                <div class="theme-options flex gap-2">
+                    <button class="bg-blue-500 h-10 w-10 rounded-full" data-color="#1E3A8A"></button>
+                    <button class="bg-purple-500 h-10 w-10 rounded-full" data-color="#5B21B6"></button>
+                    <button class="bg-green-500 h-10 w-10 rounded-full" data-color="#047857"></button>
+                </div>
+                <div class="divider text-center text-gray-400">or</div>
+                <input type="file" id="bg-image-upload" accept="image/*" class="w-full p-2 border border-gray-600 rounded-lg">
+                <button id="apply-bg-btn" class="bg-purple-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-600 transition-colors">Apply</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="calendar.js"></script>
+</body>
+</html>

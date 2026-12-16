@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Colorful Gradient Background */
+    background: linear-gradient(-45deg, #FF6B6B, #FFD93D, #6BCB77, #4D96FF);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    transition: background 0.5s ease-in-out;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Login/Signup Styles --- */
+.login-container {
+    background: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+    width: 90%;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.form-switch {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+.form-switch button {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    background: #e0e0e0;
+    color: #555;
+    transition: background 0.3s, color 0.3s;
+    font-weight: 600;
+}
+
+.form-switch button:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+.form-switch button:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.form-switch .active {
+    background-color: #a855f7; /* Purple */
+    color: white;
+    box-shadow: inset 0 -3px 0 0 #5f15d9;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+    outline: none;
+}
+
+button[type="submit"] {
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#signup-form button[type="submit"] {
+    background-color: #a855f7; /* Purple */
+}
+#signup-form button[type="submit"]:hover {
+    background-color: #9333ea;
+}
+
+#login-form button[type="submit"] {
+    background-color: #10b981; /* Green */
+}
+#login-form button[type="submit"]:hover {
+    background-color: #059669;
+}
+
+#forgot-password {
+    display: block;
+    margin-top: 10px;
+    color: #5f15d9;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+#forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Ensure the login form elements (email/pass) are inside the form */
+#login-form input, #signup-form input {
+    margin-bottom: 15px; /* Use the common margin */
+}

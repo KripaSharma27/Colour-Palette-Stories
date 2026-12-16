@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colour Palette Stories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg">
+    <div class="login-container">
+        <h1>Colour Palette Stories 🎨</h1>
+        <div class="form-toggle">
+            <button id="show-signup" class="active">Sign Up</button>
+            <button id="show-login">Log In</button>
+        </div>
+        <form id="signup-form" class="form-box active">
+            <h2>Create Your Account</h2>
+            <input type="email" id="signup-email" placeholder="Email" required>
+            <input type="password" id="signup-password" placeholder="Password" required>
+            <p class="form-info">Password must be at least 8 characters.</p>
+            <button type="submit">Sign Up</button>
+        </form>
+        <form id="login-form" class="form-box">
+            <h2>Welcome Back!</h2>
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <p class="forgot-password">
+                <a href="#" id="forgot-password-link">Forgot Password?</a>
+            </p>
+            <button type="submit">Log In</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

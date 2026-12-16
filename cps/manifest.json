@@ -1,0 +1,21 @@
+{
+    "name": "Colour Palette Stories",
+    "short_name": "My Diary",
+    "description": "A personal diary where your emotions color your calendar.",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#121212",
+    "theme_color": "#7c3aed",
+    "icons": [
+        {
+            "src": "logo-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "logo-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
