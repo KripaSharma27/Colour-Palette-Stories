@@ -1,23 +1,18 @@
 # Colour Palette Stories
 
-A full-stack mood-journal calendar where each date is coloured based on the mood keywords in that day's note.
+A mood-journal calendar web app where each date changes colour based on the words in that day's note (like "happy" or "very sad").
 
-## Features
-- Calendar view that automatically colours dates using keyword-based mood matching (e.g. "happy", "very sad").
-- Customisable colour palettes per user.
-- REST API built with Express and SQLite for adding, viewing, and deleting notes.
-- Sign-up and login with bcrypt-hashed passwords and JWT authentication.
+## What it does
+- Colours calendar dates automatically using keyword matching on your journal entries.
+- Lets you customise your own colour palette for different moods.
+- Has user sign-up and login with bcrypt-hashed passwords and JWT auth.
+- Stores notes in SQLite through a Node.js / Express REST API so you can add, view, and delete entries.
 
-## Tech Stack
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Node.js, Express, REST APIs, JWT, bcrypt
-- **Database:** SQLite (tables are created automatically on startup)
+## Built with
+HTML, CSS, JavaScript, Node.js, Express, SQLite, JWT, bcrypt
 
-## Screenshots
-<!-- Drag and drop 2–3 screenshots here -->
-
-## How to Run
-1. Open the project folder in a terminal.
-2. Install dependencies:
-   ```bash
-   npm install
+## How to run it
+1. Open the project folder in your terminal.
+2. Run `npm install`
+3. Run `node server.js`
+4. Open `http://localhost:3000` in your browser.
